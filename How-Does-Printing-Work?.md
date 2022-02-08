@@ -4,16 +4,36 @@ Free printing is one of the most attractive features of being an SCE member. The
 
 ## Explanation of Each Component
 ### Core-v4
-Core-v4's Printing page allows for 
+It all begins on Core-v4's printing page:
+![image](https://user-images.githubusercontent.com/36345325/152919936-f633c715-0782-48c2-b4d4-8ea5a79e5e58.png)
+
+When the user drags and drops a file, we make use of the `FilePond` library ([docs](https://pqina.nl/filepond/)) in the frontend to grab the file's data. The use of the library in Core-v4 can be found in [`Core-v4/src/Pages/2DPrinting/2DComponents.js:32`](https://github.com/SCE-Development/Core-v4/blob/dev/src/Pages/2DPrinting/2DComponents.js#L32).
+
+After submitting a file to be printed, the file's data is sent to Core-v4's backend which in turn sends the print request to AWS. The request is split into two parts, more on that in the next section.
+
+TODO (evan) link submit button code
+TODO (evan) link APIFunction code, reference `our code structure`
+TODO (evan) link api/ code
+TODO (evan) talk about the random number generated
 
 ### AWS S3
+S3 is used for storing the raw bytes of the user's file to be printed. Inside of the bucket...
+
+TODO(evan) talk about s3 folder structure (`folder/`)
+TODO(evan) create `tree` diagram of example files
 
 ### AWS SQS
+TODO(evan) include schema of example message
 
 ### Quasar
+TODO(evan) talk about docker container
+TODO(evan) talk about env vars, probably after code gets merged
 
 ## Addressing Common Questions
 ### Why use AWS? Can't you just send the print request directly to Quasar?
+TODO(evan) its cause of the vlan stuff
 
 ### [SCE-RPC](https://github.com/SCE-Development/sce-rpc) allowed us to print ([proof](https://github.com/SCE-Development/sce-rpc)). Why did we redesign it?
+TODO(evan) hard to maintain
+TODO(evan) look at that our code there vs here
 
