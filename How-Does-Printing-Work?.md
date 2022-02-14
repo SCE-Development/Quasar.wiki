@@ -9,12 +9,9 @@ It all begins on Core-v4's printing page:
 
 When the user drags and drops a file, we make use of the `FilePond` library ([docs](https://pqina.nl/filepond/)) in the frontend to grab the file's data. The use of the library in Core-v4 can be found in [`Core-v4/src/Pages/2DPrinting/2DComponents.js:32`](https://github.com/SCE-Development/Core-v4/blob/dev/src/Pages/2DPrinting/2DComponents.js#L32).
 
-After submitting a file to be printed, the file's data is sent to Core-v4's backend which in turn sends the print request to AWS. The request is split into two parts, more on that in the next section.
+The frontend submits the print request to SCE's backend in [`Core-v4/src/APIFunctions/2DPrinting.js:80`](https://github.com/SCE-Development/Core-v4/blob/eedb33d5e9fc68ca48840d3fed900b927e00c07b/src/APIFunctions/2DPrinting.js#L80). For more information about Core-v4's code structure, check the respective [wiki page](https://github.com/SCE-Development/Core-v4/wiki/Our-Code-Structure#connecting-react-components-to-the-backend).
 
-TODO (evan) link submit button code
-TODO (evan) link APIFunction code, reference `our code structure`
-TODO (evan) link api/ code
-TODO (evan) talk about the random number generated
+Core-v4's backend receives the request in [`Core-v4/api/peripheral_api/routes/Printer.js:24`](https://github.com/SCE-Development/Core-v4/blob/eedb33d5e9fc68ca48840d3fed900b927e00c07b/api/peripheral_api/routes/Printer.js#L24) which in turn sends the print request to AWS. The request is split into two parts, being S3 and SQS, more on that in the next section.
 
 ### AWS S3
 S3 is used for storing the raw bytes of the user's file to be printed. Inside of the bucket...
