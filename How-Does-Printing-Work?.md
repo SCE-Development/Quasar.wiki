@@ -14,13 +14,29 @@ The frontend submits the print request to SCE's backend in [`Core-v4/src/APIFunc
 Core-v4's backend receives the request in [`Core-v4/api/peripheral_api/routes/Printer.js:24`](https://github.com/SCE-Development/Core-v4/blob/eedb33d5e9fc68ca48840d3fed900b927e00c07b/api/peripheral_api/routes/Printer.js#L24) which in turn sends the print request to AWS. The request is split into two parts, being S3 and SQS, more on that in the next section.
 
 ### AWS S3
-S3 is used for storing the raw bytes of the user's file to be printed. Inside of the bucket...
+The backend first uploads the user's PDF file to S3 under the `folder/` directory in the S3 bucket. The PDF is renamed to the value of JavaScript's `Math.random()`. This is a low effort way of preserving unique file names, avoiding collisions should two people upload a PDF with the same filename at the same time when printing. The S3 bucket contents in production look something like:
 
-TODO(evan) talk about s3 folder structure (`folder/`)
-TODO(evan) create `tree` diagram of example files
+S3 is used for storing the raw bytes of the user's file to be printed. The contents of the S3 bucket in production can look like below:
+
+```
+folder/
+├── 0.854692277548712.pdf
+├── 0.23154321825084523.pdf
+├── 0.8627400683900448.pdf
+├── 0.9020074612697546.pdf
+└── 0.4844380944000606.pdf
+```
 
 ### AWS SQS
-TODO(evan) include schema of example message
+After uploading the PDF to S3, Core-v4's printing backend pushes a message to a Queue in Amazon's Simple Queue Service (SQS). Below is an example message pushed to the queue:
+
+```json
+{
+  "location": "https://bucketname.s3.amazonaws.com/folder/0.4844380944000606.pdf",
+  "fileNo": 0.4844380944000606,
+  "copies": 1,
+}
+```
 
 ### Quasar
 TODO(evan) talk about docker container
