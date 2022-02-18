@@ -39,8 +39,11 @@ After uploading the PDF to S3, Core-v4's printing backend pushes a message to a 
 ```
 
 ### Quasar
-TODO(evan) talk about docker container
-TODO(evan) talk about env vars, probably after code gets merged
+Quasar polls SQS for Print requests every 10 seconds using Node's setInterval method ([`printer/PrintHandler.js:41`](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/printer/PrintHandler.js#L41)). When a message is received it is the above format in the `AWS SQS` section. We extract the `fileNo` field and query S3 for a file found in the `folder/` directory, specifically `folder/<fileNo>.pdf`. The code to query S3 with said parameters is on [`printer/PrintHandler.js:50`](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/printer/PrintHandler.js#L50). The pdf is then downloaded from S3 to the `/tmp` directory on the VM running Quasar.
+
+Upon successful download, we use the `lp` command to print the PDF file to either the left or right printer ([printer/PrintHandler.js:59](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/printer/PrintHandler.js#L59)). Finally, we delete the message from SQS to mark it printed ([`printer/PrintHandler.js:66`](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/printer/PrintHandler.js#L66)). A todo is to also delete the file from S3, the logic to do so was omitted during initial development.
+
+Quasar runs the print handler in a Docker container.
 
 ## Addressing Common Questions
 ### Why use AWS? Can't you just send the print request directly to Quasar?
