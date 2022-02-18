@@ -43,7 +43,7 @@ Quasar polls SQS for Print requests every 10 seconds using Node's setInterval me
 
 Upon successful download, we use the `lp` command to print the PDF file to either the left or right printer ([printer/PrintHandler.js:59](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/printer/PrintHandler.js#L59)). Finally, we delete the message from SQS to mark it printed ([`printer/PrintHandler.js:66`](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/printer/PrintHandler.js#L66)). A todo is to also delete the file from S3, the logic to do so was omitted during initial development.
 
-Quasar runs the print handler in a Docker container.
+Quasar runs the print handler in a Docker container. todo (evan) add how we set it up
 
 ## Addressing Common Questions
 ### Why use AWS? Can't you just send the print request directly to Quasar?
