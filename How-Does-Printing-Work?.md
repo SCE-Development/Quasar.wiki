@@ -47,9 +47,15 @@ Quasar runs the print handler in a Docker container. todo (evan) add how we set 
 
 ## Addressing Common Questions
 ### Why use AWS? Can't you just send the print request directly to Quasar?
-TODO(evan) its cause of the vlan stuff
+When the user connects to the SCE website (Core-v4), the website is running on a computer with a public IP address which our domain ([sce.sjsu.edu](https://sce.engr.sjsu.edu)) points to. While the computer is within SJSU's school network, it is in a special VLAN that doesn't allow it to communicate with the rest of the SJSU network. Below is a diagram of the network and our infrastructure:
+
+![network diagram](https://user-images.githubusercontent.com/36345325/154609424-e864de66-9630-47b6-b441-9a0bc5290b83.png)
+
+Therefore, Core-v4 is unable to reach the Quasar VM or the any of the SCE peripherals. This is where AWS comes in and "bridges the gap" between the two projects. For more information on VLANs, check out this [YouTube video](https://www.youtube.com/watch?v=jC6MJTh9fRE).
 
 ### [SCE-RPC](https://github.com/SCE-Development/sce-rpc) allowed us to print ([proof](https://github.com/SCE-Development/sce-rpc)). Why did we redesign it?
-TODO(evan) hard to maintain
-TODO(evan) look at that our code there vs here
+gRPC was a very cool idea for managing SCE peripherals, but became complicated to maintain and was intimidating to work on for new members. Comprare how much code it took to print in SCE-RPC with Quasar:
+
+- SCE-RPC printing code: entire contents of [SCE-RPC/client/printing](https://github.com/SCE-Development/SCE-RPC/blob/4a2cd26f41be0e7b5366a0cf50b5a362aa6be8a6/client/printing), [SCE-RPC/client/printing](https://github.com/SCE-Development/SCE-RPC/blob/4a2cd26f41be0e7b5366a0cf50b5a362aa6be8a6/server/printing) and [SCE-RPC/client/printing](https://github.com/SCE-Development/SCE-RPC/blob/4a2cd26f41be0e7b5366a0cf50b5a362aa6be8a6/proto/print.proto)
+- Quasar printing code: literally just [printer/PrintHandler.js](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/printer/PrintHandler.js)
 
