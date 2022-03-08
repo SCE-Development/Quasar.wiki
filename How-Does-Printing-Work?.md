@@ -34,7 +34,7 @@ After uploading the PDF to S3, Core-v4's printing backend pushes a message to a 
 {
   "location": "https://bucketname.s3.amazonaws.com/folder/0.4844380944000606.pdf",
   "fileNo": 0.4844380944000606,
-  "copies": 1,
+  "copies": 1
 }
 ```
 
