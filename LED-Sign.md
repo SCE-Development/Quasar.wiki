@@ -5,5 +5,7 @@ Let's filling out the led sign page with the below content:
 
 
 Pressing send, the sign would show the message with the below colors:
-![LED Sign Color Breakdown](https://user-images.githubusercontent.com/36345325/161461855-a7701f00-4d12-4072-bd71-72e102e4dd52.png)
 
+<p align="center">
+  <img src="https://user-images.githubusercontent.com/36345325/161461855-a7701f00-4d12-4072-bd71-72e102e4dd52.png" />
+</p>
