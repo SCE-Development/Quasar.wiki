@@ -1,3 +1,8 @@
+![LED Sign Diagram](https://user-images.githubusercontent.com/36345325/162104804-d4667b69-9638-4cae-98b3-ec8ab6deeb59.png)
+
+
+
+
 To demonstrate the functionality of the LED sign, let's start at Core-v4's webpage to update the sign.
 
 Let's fill out the led sign page with the below content:
