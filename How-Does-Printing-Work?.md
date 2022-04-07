@@ -1,6 +1,6 @@
 Free printing is one of the most attractive features of being an SCE member. The actual process of printing involves three main parts: Core-v4, AWS and a Quasar. Below is a high level diagram of the print system.
 
-![Quasar Printing Diagram](https://user-images.githubusercontent.com/36345325/162101147-f6823e7d-1fb8-43b6-9caf-63034941fe6b.png)
+![LED Sign and Printer Diagram (sqs) drawio (2)](https://user-images.githubusercontent.com/36345325/162102165-4c30d2ce-45c2-4e5e-8420-50acd07d9c7b.png)
 
 ## Explanation of Each Component
 ### Core-v4
