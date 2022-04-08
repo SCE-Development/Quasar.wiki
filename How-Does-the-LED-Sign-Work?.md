@@ -6,9 +6,19 @@ The infrastructure to print pages from the SCE website works well to control oth
 
 
 To demonstrate the functionality of the LED sign, let's start at Core-v4's webpage to update the sign.
+## Explanation of Each Component
+### Core-v4
+A request is made through Core-v4's led sign page:
 
-Let's fill out the led sign page with the below content:
-![example request](https://user-images.githubusercontent.com/36345325/161461545-769e5526-c507-4bcf-9975-ea421dd9fd04.png)
+<div align="center">
+<img src="https://user-images.githubusercontent.com/36345325/161461545-769e5526-c507-4bcf-9975-ea421dd9fd04.png" alt="example request" width="800"/>
+</div>
+
+
+
+When the user fills out the required fields and hits submit, it will make a post request to the SCE backend in [`Core-v4/src/APIFunctions/LedSign.js:53`](https://github.com/SCE-Development/Core-v4/blob/35c35ea63dfdbddb0ed2e95b1034e8ff37873990/src/APIFunctions/LedSign.js#L53). For more information about Core-v4's code structure, check the respective [wiki page](https://github.com/SCE-Development/Core-v4/wiki/Our-Code-Structure#connecting-react-components-to-the-backend).
+
+Core-v4's backend recieves the request in [`Core-v4/api/peripheral_api/routes/LedSign.js:22`](https://github.com/SCE-Development/Core-v4/blob/35c35ea63dfdbddb0ed2e95b1034e8ff37873990/api/peripheral_api/routes/LedSign.js#L22) which sends the update sign request to AWS SQS
 
 ## Pushing Messages to SQS
 After the user submits data to update the sign, Core-v4's backend pushes
