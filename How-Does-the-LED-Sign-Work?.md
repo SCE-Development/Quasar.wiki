@@ -77,6 +77,6 @@ the sign would show the message with the below colors:
 1. This sign was built as a group project lead by [@kammce](https://github.com/kammce) a long long time ago.
 1. The actual text scrolling algorithm can be found in the aforementioned
  project's repo, [kammce/sce-led-sign](https://github.com/kammce/sce-led-sign).
-1. SCE initially controlled the LED sign remotely with SCE-RPC, specifically [`SCE-Development/led_sign/led_sign_server.py:42`](https://github.com/SCE-Development/SCE-RPC/blob/4a2cd26f41be0e7b5366a0cf50b5a362aa6be8a6/server/led_sign/led_sign_server.py#L42)
+1. SCE initially controlled the LED sign remotely with gRPC, specifically [`SCE-Development/led_sign/led_sign_server.py:42`](https://github.com/SCE-Development/SCE-RPC/blob/4a2cd26f41be0e7b5366a0cf50b5a362aa6be8a6/server/led_sign/led_sign_server.py#L42)
 
 
