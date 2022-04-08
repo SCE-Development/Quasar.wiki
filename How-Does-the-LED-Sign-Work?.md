@@ -37,7 +37,22 @@ After the user submits data to update the sign, Core-v4's backend pushes
 
 
 
+Once Quasar recieves a message from the LED queue, the message's
+ data is sent to the LED sign in the form of an HTTP request. The
+ LED sign has a REST API Quasar uses to write messages to it. If
+ the LED sign has an IP address of 10.8.0.1, Quasar would send a
+ request to `http://10.8.0.1/api/update-sign`, with the message
+ data encoded as JSON in the HTTP request body.
+
+
 ## The Physical LED Sign
+The LED sign is running a Python server using Flask and can be
+ found at [SCE-Development/rpi-led-controller](https://github.com/SCE-Development/rpi-led-controller/).
+ The code to recieve HTTP request from Quasar can be found on
+ [`SCE-Development/rpi-led-controller/server.py:60`](https://github.com/SCE-Development/rpi-led-controller/blob/016fa6273986eac458ab40486f6c81ff753040b3/server.py#L60).
+ The handler makes use of the `SignMessage` class to write to the
+ sign. It converts the data from the HTTP request to a shell
+ command on [`SCE-Development/rpi-led-controller/sign_message.py:18`](https://github.com/SCE-Development/rpi-led-controller/blob/016fa6273986eac458ab40486f6c81ff753040b3/sign_message.py#L18).
 
 On the sign, the received message translates to the command:
 ```
@@ -56,4 +71,12 @@ the sign would show the message with the below colors:
 <p align="center">
   <img src="https://user-images.githubusercontent.com/36345325/161461855-a7701f00-4d12-4072-bd71-72e102e4dd52.png" />
 </p>
+
+
+## Fun Facts
+1. This sign was built as a group project lead by [@kammce](https://github.com/kammce) a long long time ago.
+1. The actual text scrolling algorithm can be found in the aforementioned
+ project's repo, [kammce/sce-led-sign](https://github.com/kammce/sce-led-sign).
+1. SCE initially controlled the LED sign remotely with SCE-RPC, specifically [`SCE-Development/led_sign/led_sign_server.py:42`](https://github.com/SCE-Development/SCE-RPC/blob/4a2cd26f41be0e7b5366a0cf50b5a362aa6be8a6/server/led_sign/led_sign_server.py#L42)
+
 
