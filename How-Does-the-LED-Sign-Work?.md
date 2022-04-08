@@ -10,19 +10,24 @@ To demonstrate the functionality of the LED sign, let's start at Core-v4's webpa
 Let's fill out the led sign page with the below content:
 ![example request](https://user-images.githubusercontent.com/36345325/161461545-769e5526-c507-4bcf-9975-ea421dd9fd04.png)
 
-## Reading Messages from SQS
-After the user submits data to update the sign, Core-v4's backend pushes a message to a Queue in Amazon's Simple Queue Service (SQS). Below is an example message pushed to the queue:
-
+## Pushing Messages to SQS
+After the user submits data to update the sign, Core-v4's backend pushes
+ a message to a Queue in Amazon's Simple Queue Service (SQS).
+ Below is an example message pushed to the queue:
 ```json
 {
-  "location": "https://bucketname.s3.amazonaws.com/folder/0.4844380944000606.pdf",
-  "fileNo": 0.4844380944000606,
-  "copies": 1
+    "scrollSpeed": 25,
+    "backgroundColor": "#0000FF",
+    "textColor": "#00FF00",
+    "borderColor": "#FF0000",
+    "text": "Welcome to SCE!",
 }
 ```
+- **Note:** the range of the `scrollSpeed` field is `0-50`
 
-## Forwarding messages to the LED Sign
 
+
+## The Physical LED Sign
 
 On the sign, the received message translates to the command:
 ```
