@@ -14,7 +14,9 @@
 </a>
 
 ### [How Do Health Checks Work?](https://github.com/SCE-Development/Quasar/wiki/How-does-tunnel--work%3F)
-![](https://cdn.vox-cdn.com/thumbor/FKbUcgrhcwFhkNihTqobJh8iECk=/0x0:3000x3000/1400x1050/filters:focal(1260x1260:1740x1740):no_upscale()/cdn.vox-cdn.com/uploads/chorus_image/image/50911339/electricity.0.jpg)
+<a href="https://github.com/SCE-Development/Quasar/wiki/How-do-Health-Checks-Work%3F">
+<img src="https://cdn.vox-cdn.com/thumbor/FKbUcgrhcwFhkNihTqobJh8iECk=/0x0:3000x3000/1400x1050/filters:focal(1260x1260:1740x1740):no_upscale()/cdn.vox-cdn.com/uploads/chorus_image/image/50911339/electricity.0.jpg" alt="printing meme" width="200"/>
+</a>
 
 
 
