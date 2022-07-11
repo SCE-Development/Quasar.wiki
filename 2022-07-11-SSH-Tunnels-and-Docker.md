@@ -1,3 +1,4 @@
+### Background
 Two machines: `10.31.5.15` and `10.31.86.143`
 
 we have a ssh tunnel initiated from `10.31.86.143` to `10.31.5.15` with:
@@ -16,4 +17,9 @@ extra_hosts:
 ```
 
 `localhost:14000` is usable when container has host networking, but host networking is not an option bc it makes the container unreachable by the rest of the docker compose stack.
+
+### Diagram
+![photo](https://user-images.githubusercontent.com/36345325/178301391-bba3ae51-2a47-4868-ad0a-646ba737782c.png)
+
+### `docker-compose` files
 
