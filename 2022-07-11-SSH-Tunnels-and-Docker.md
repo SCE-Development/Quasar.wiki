@@ -79,4 +79,4 @@ Problem: when adding the container to a custom docker network and giving a stati
 ![photo](https://user-images.githubusercontent.com/36345325/178301391-bba3ae51-2a47-4868-ad0a-646ba737782c.png)
 
 ### `docker-compose` files
-
+`10.31.5.15`'s [docker-compose.yml](https://github.com/SCE-Development/Core-v4/blob/dev/docker-compose.yml)
