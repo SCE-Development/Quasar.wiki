@@ -68,6 +68,13 @@ root@966a31f3c391:/# curl localhost:14000
 
 `curl localhost:14000` works with host networking, but host networking is not an option bc we want to use [links](https://docs.docker.com/compose/networking/#links).
 
+#### Possible Solution - connect ssh tunnel directly to container rather than host
+
+1. modify `/etc/hosts` to map `some.fixed.hostname` to container's static ip.
+2. use `ssh -f -N -R 14000:localhost:8000 -J sce@10.31.5.15 root@some.fixed.hostname` to create a tunnel into the container itself.
+
+Problem: when adding the container to a custom docker network and giving a static ip, other containers aren't able to access it. We think it is because of the links in our [docker-compose.yml file](https://github.com/SCE-Development/Core-v4/blob/2c5fd8b7b546d90a09d9be8d29b7e3b8054b0afa/docker-compose.yml#L17), but we're not sure. 
+
 ### Diagram
 ![photo](https://user-images.githubusercontent.com/36345325/178301391-bba3ae51-2a47-4868-ad0a-646ba737782c.png)
 
