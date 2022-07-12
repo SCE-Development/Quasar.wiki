@@ -48,7 +48,7 @@ root@966a31f3c391:/# curl host.docker.internal:14000
 curl: (7) Failed to connect to host.docker.internal port 14000: Connection refused
 ```
 
-on host of nginx container:
+on nginx container with "host" networking:
 ```
 root@966a31f3c391:/# curl localhost:14000
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
