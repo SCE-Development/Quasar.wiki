@@ -1,4 +1,6 @@
 ### /etc/openvpn/server/server.conf
+<details>
+  <summary>/etc/openvpn/server/server.conf</summary>
 ```
 local 172.31.26.94
 port 943
@@ -27,6 +29,8 @@ verb 3
 route 192.168.69.0 255.255.255.0
 push "route 192.168.69.0 255.255.255.0"
 ```
+
+</details>
 
 ### netstat -rn
 ```
