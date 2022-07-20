@@ -1,6 +1,7 @@
 <details>
   <summary>/etc/openvpn/server/server.conf</summary>
-  ```
+
+  ```conf
 local 172.31.26.94
 port 943
 proto udp
