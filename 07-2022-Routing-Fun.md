@@ -50,3 +50,14 @@ PING 10.8.0.4 (10.8.0.4): 56 data bytes
 64 bytes from 10.8.0.4: icmp_seq=3 ttl=63 time=14.743 ms
 ```
 
+traceroute 192.168.69.181 
+```
+traceroute 192.168.69.181
+traceroute to 192.168.69.181 (192.168.69.181), 30 hops max, 60 byte packets
+ 1  * * *
+ 2  * * *
+ 3  * * *
+ 4  * * *
+ 5  * * *
+ 6  *
+```
