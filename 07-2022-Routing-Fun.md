@@ -61,7 +61,7 @@ PING 10.8.0.4 (10.8.0.4): 56 data bytes
 </details>
 
 <details>
-  <summary>traceroute OpenWRT LAN from ec2 instance `192.168.69.181`</summary> 
+  <summary>traceroute OpenWRT LAN from ec2 instance 192.168.69.181</summary> 
 
 ```
 traceroute 192.168.69.181
