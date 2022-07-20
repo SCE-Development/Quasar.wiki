@@ -1,4 +1,4 @@
-/etc/openvpn/server/server.conf
+### /etc/openvpn/server/server.conf
 ```
 local 172.31.26.94
 port 943
@@ -28,7 +28,7 @@ route 192.168.69.0 255.255.255.0
 push "route 192.168.69.0 255.255.255.0"
 ```
 
-netstat -rn
+### netstat -rn
 ```
 Kernel IP routing table
 Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
@@ -40,4 +40,13 @@ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 192.168.69.0    10.8.0.5        255.255.255.0   UG        0 0          0 tun0
 ```
 Manually added route with:  `sudo ip route add 192.168.69.0/24 via 10.8.0.5`
+
+### pinging OpenVPN client from OpenWRT LAN
+```
+PING 10.8.0.4 (10.8.0.4): 56 data bytes
+64 bytes from 10.8.0.4: icmp_seq=0 ttl=63 time=13.682 ms
+64 bytes from 10.8.0.4: icmp_seq=1 ttl=63 time=13.774 ms
+64 bytes from 10.8.0.4: icmp_seq=2 ttl=63 time=13.907 ms
+64 bytes from 10.8.0.4: icmp_seq=3 ttl=63 time=14.743 ms
+```
 
