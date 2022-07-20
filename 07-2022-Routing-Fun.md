@@ -33,6 +33,7 @@ push "route 192.168.69.0 255.255.255.0"
 
 <details>
   <summary>netstat -rn</summary>
+
 ```
 Kernel IP routing table
 Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
@@ -42,12 +43,14 @@ Destination     Gateway         Genmask         Flags   MSS Window  irtt Iface
 172.31.16.0     0.0.0.0         255.255.240.0   U         0 0          0 eth0
 172.31.16.1     0.0.0.0         255.255.255.255 UH        0 0          0 eth0
 192.168.69.0    10.8.0.5        255.255.255.0   UG        0 0          0 tun0
+
 ```
 Manually added route with:  `sudo ip route add 192.168.69.0/24 via 10.8.0.5`
 </details>
 
 <details>
   <summary>pinging OpenVPN client from OpenWRT LAN</summary>
+
 ```
 PING 10.8.0.4 (10.8.0.4): 56 data bytes
 64 bytes from 10.8.0.4: icmp_seq=0 ttl=63 time=13.682 ms
@@ -59,6 +62,7 @@ PING 10.8.0.4 (10.8.0.4): 56 data bytes
 
 <details>
   <summary>traceroute OpenWRT LAN from ec2 instance `192.168.69.181`</summary> 
+
 ```
 traceroute 192.168.69.181
 traceroute to 192.168.69.181 (192.168.69.181), 30 hops max, 60 byte packets
