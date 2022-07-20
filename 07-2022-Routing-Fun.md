@@ -60,4 +60,7 @@ traceroute to 192.168.69.181 (192.168.69.181), 30 hops max, 60 byte packets
  4  * * *
  5  * * *
  6  *
+
+![Diagram drawio](https://user-images.githubusercontent.com/63530023/179905931-9b5155d8-ead8-4e30-b789-b125bf8a6411.png)
+
 ```
