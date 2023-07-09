@@ -8,19 +8,30 @@ parser.add_argument("--sce", help="here is some help text for what this argument
 args = parser.parse_args()
 
 print(args)
-pritn(args.sce)
+print(args.sce)
 ```
 
 1. what does `python test.py -h` do?
 1. what does `python test.py --sce hello` do?
 
-### ar
+### add new argument
+add an argument called `--printer-names`. it will take aprinter names that are separated by commas like
+```
+--printer-names=printer1,printer2
+```
+write code that parses args.printer_names, and returns a list of strings like `["printer1", "printer2"]`
 
 ## Add logging
+todo add evan snippets here, also `--verbose` arg
 
 ## Run a mock printing command
+os.sytem(sleep 1)
 
 ## Delete files after printing
+after the above command finishes and is successful, delete the file
+
+## Passing all args from the website to the print server
+todo evan to explan beyond we send raw, also need 2 sided, copies and print range
 
 ## Add Prometheus Metrics
 Follow the below tutorial, make a separate api.
@@ -41,6 +52,10 @@ Evan will make a file so you can connect to the SCE network to query the printer
 - pages printed
 
 ## Create PrintJob Class
+first we will just print a page as soon as we get it and be dumb
+
+after the above works, we will push each request 
+
 todo evan will explain this
 
 ## Finalize logic for printing
