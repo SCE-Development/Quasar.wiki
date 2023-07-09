@@ -25,7 +25,7 @@ write code that parses args.printer_names, and returns a list of strings like `[
 todo add evan snippets here, also `--verbose` arg
 
 ## Run a mock printing command
-os.sytem(sleep 1)
+todo evan add explanation beyond `os.system(sleep 1)`
 
 ## Delete files after printing
 after the above command finishes and is successful, delete the file
