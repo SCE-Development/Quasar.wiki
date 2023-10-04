@@ -1,7 +1,6 @@
 The infrastructure to print pages from the SCE website works well to control other peripherals. Writing to the LED sign is slightly simpler than printing and only involves Core-v4, AWS SQS and a Quasar. Below is a high level diagram of the sign messaging system.
 
-![LED Sign Diagram](https://user-images.githubusercontent.com/36345325/162104804-d4667b69-9638-4cae-98b3-ec8ab6deeb59.png)
-
+![How Website Talks to LED Sign](https://github.com/SCE-Development/Quasar/assets/36345325/381a1bd6-52ed-4f1f-bc92-f3a24577d78b)
 
 
 
