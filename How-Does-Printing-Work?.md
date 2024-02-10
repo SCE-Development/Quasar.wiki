@@ -15,11 +15,27 @@ The frontend submits the print request to SCE's backend in [`src/APIFunctions/2D
 Clark's backend receives the request in [`Clark/api/peripheral_api/routes/Printer.js:44`](https://github.com/SCE-Development/Clark/blob/2c0f17151bd984b5d2764e3239948b291e38c028/api/peripheral_api/routes/Printer.js#L44) which in turn sends the print request to Quasar though an SSH Tunnel.
 
 
+### Specifying Which Pages to Print
+Its important to note that it is the Clark frontend that handles the logic for splitting up the pdf if the user wants to print specific pages. For example if the user wants to only print page 1, 3 and pages 5-9, they would input `1,3,5-9` in the pages input.
+
+Clark then creates a new pdf file with those pages and sends that customized pdf to Quasar to print.
+
 ### Quasar
-Quasar polls SQS for Print requests every 10 seconds using Node's setInterval method ([`printer/PrintHandler.js:41`](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/printer/PrintHandler.js#L41)). When a message is received it is the above format in the `AWS SQS` section. We extract the `fileNo` field and query S3 for a file found in the `folder/` directory, specifically `folder/<fileNo>.pdf`. The code to query S3 with said parameters is on [`printer/PrintHandler.js:50`](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/printer/PrintHandler.js#L50). The pdf is then downloaded from S3 to the `/tmp` directory on the VM running Quasar.
+Quasar recieves the print request in [printer/server.py:122](https://github.com/SCE-Development/Quasar/blob/92be6088399a18cb1022493fb4fa721d694b55bf/printer/server.py#L122). The incoming Print request looks like:
 
-Upon successful download, we use the `lp` command to print the PDF file to either the left or right printer ([printer/PrintHandler.js:59](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/printer/PrintHandler.js#L59)). Finally, we delete the message from SQS to mark it printed ([`printer/PrintHandler.js:66`](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/printer/PrintHandler.js#L66)). A todo is to also delete the file from S3, the logic to do so was omitted during initial development.
+```json
+{
+  "raw": "base64 encoded file data",
+  "copies": 1
+}
+```
+- `raw` is the actual pdf file, encoded in base64. This is a huge string.
+- `copies` is an integer which specified how many copies of the pdf file should be printed.
 
-Quasar runs the print handler in a Docker container. The Dockerfile is found in [`printer/Dockerfile`](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/printer/Dockerfile) and uses [drpsychick/airprint-bridge](https://hub.docker.com/r/drpsychick/airprint-bridge) as a base image. This is to set up CUPS, the program which is able to setup and send print requests to our HP printers. Upon starting the container, a bash script is ran which sets up the left and right printers ([here](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/printer/what.sh)). The container relies on a `.env` file that must be created before running the container. The `.env` file has the IP addresses and names for the printers. For info on how to run the container, check out this repo's [README](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/README.md).
+The Quasar server writes the pdf file to the local `/tmp` directory on [`printer/server.py:148`](https://github.com/SCE-Development/Quasar/blob/92be6088399a18cb1022493fb4fa721d694b55bf/printer/server.py#L148) and then prepares a print command.
+
+Upon successful download, we use the `lp` command to print the PDF file to either the left or right printer ([`printer/server.py:92`](https://github.com/SCE-Development/Quasar/blob/92be6088399a18cb1022493fb4fa721d694b55bf/printer/server.py#L92)). Finally, we delete the file from `/tmp` in  [`printer/server.py:156`](https://github.com/SCE-Development/Quasar/blob/92be6088399a18cb1022493fb4fa721d694b55bf/printer/server.py#L156)
+
+Quasar runs the print handler in a Docker container. The Dockerfile is found in [`printer/Dockerfile`](https://github.com/SCE-Development/Quasar/blob/92be6088399a18cb1022493fb4fa721d694b55bf/printer/Dockerfile) and uses [drpsychick/airprint-bridge](https://hub.docker.com/r/drpsychick/airprint-bridge) as a base image. This is to set up CUPS, the program which is able to setup and send print requests to our HP printers. Upon starting the container, a bash script is ran which sets up the left and right printers ([here](https://github.com/SCE-Development/Quasar/blob/92be6088399a18cb1022493fb4fa721d694b55bf/printer/what.sh)). The container relies on a `.env` file that must be created before running the container. The `.env` file has the IP addresses and names for the printers. For info on how to run the container, check out this repo's [README](https://github.com/SCE-Development/Quasar/blob/103aab08569d39e0daf81b0623c383b221ac7003/README.md).
 
 
